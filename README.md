@@ -62,6 +62,14 @@ hub/
   hub-shelf.js        hub scripts: shelf rendering + SLOP API
   hub-ui.js           hub scripts: main loop, interactions, boot
 
+tools/                dev-only, never loaded by the site
+  new-game.js         scaffolds a new can (trio + preview + wiring)
+  check.js            verifier: syntax, wiring audit, headless-Chrome smoke
+
+templates/            dev-only skeletons used by tools/new-game.js
+  game.html/.css/.js  minimal working trio (plumbing pre-wired)
+  preview.js          minimal live tile preview
+
 games/
   skyward.html/.css/.js      game 01
   inkfall.html/.css/.js      game 02
@@ -81,6 +89,18 @@ games/
 
 > Full step-by-step brief — design bar, differentiation rule, preview
 > contract, verification checklist: [GAME-GUIDE.md](GAME-GUIDE.md)
+
+Dev-only helpers (no runtime dependency, not a build step):
+
+```
+node tools/new-game.js <id> --title "NAME" --acc "#hex" --line "pitch"
+node tools/check.js
+```
+
+`new-game.js` generates the trio + preview from `templates/`, patches the
+`<script>` tag into `index.html` and appends the catalogue entry; `check.js`
+syntax-checks everything, audits the wiring and smoke-loads every page in
+headless Chrome. Run `check.js` before committing.
 
 The hub is data-driven. Drop the new trio into `games/`, then push one
 object onto the `GAMES` array near the top of `hub/hub-catalog.js`:

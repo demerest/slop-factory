@@ -34,12 +34,14 @@ of them look like. If you cannot answer both, pick a different direction.
 | **TRACEWORK**    | Seeded tile-laying puzzle, edge matching                | Mouse: pick/place, `R` rotate                  | Fabricated copper PCB tray, gold/cyan traces, pick-and-place head |
 | **REEL SLOP**    | One-button tension fishing: charge-cast, hook-set, reel | Hold to charge · release to cast · tap on bite | Underwater vat: depth bands, line tension, murky teal             |
 | **HEXWRIGHT**    | Draw-to-banish: trace sigil seals in one stroke         | Drag to trace a sigil · tap to mark visitors   | Occult candlelit dark: sigils, true names, candle glow            |
+| **COLD FRONT**   | Isometric knockback brawl, ring-outs on cracking ice    | `WASD`/arrows skate · click/tap = dash-shove   | Frozen lake, cold blue/white, cracked rim closing in              |
+| **FORGEHEART**   | Four-lane rhythm striking, music generated live         | `D` `F` `J` `K` / arrows · tap a lane          | Forge interior, molten orange/ember, billets falling on the beat  |
 
-Untouched territory includes (non-exhaustive): rhythm, typing, card/deduction,
-drawing, physics construction, tower defense, typing, idle/management,
-word games, stealth, fishing, cooking-time, light/pen-and-paper… The point is
-not the list — it is that the new can must occupy a cell of the design space
-the existing cans do not cover.
+Untouched territory includes (non-exhaustive): typing, card/deduction,
+drawing, physics construction, tower defense, idle/management, word games,
+stealth, cooking-time, light/pen-and-paper… (rhythm and fishing are taken —
+see the table.) The point is not the list — it is that the new can must
+occupy a cell of the design space the existing cans do not cover.
 
 ### Practical differentiation checklist
 
@@ -95,9 +97,14 @@ the existing cans do not cover.
 
 - Format before committing: `npx --yes prettier@3.10.2 --write <files>`
   (plain `npx prettier` hangs on the install prompt — always pass `--yes`).
-- Verify, don't assume: `node --check` every JS file, then load the pages in
-  headless Chrome and assert DOM side effects + zero console errors (the
-  harness pattern used for the hub split).
+- Verify, don't assume: run `node tools/check.js` — it syntax-checks every
+  JS file, audits the catalogue/wiring (ids, keys, hrefs, preview ids,
+  script-tag order, noscript coverage) and smoke-loads `index.html` plus
+  every game page in headless Chrome, failing on uncaught errors. It exits
+  non-zero; make it pass before committing.
+- `tools/` and `templates/` are dev-only scaffolding — the shipped site still
+  has no build step, no dependencies and no bundler. Never reference them
+  from `index.html` or a game page.
 
 ---
 
@@ -111,6 +118,15 @@ one-sentence pitch that will become the catalogue `line`. Check it against
 §1 — mechanically and visually distinct from every existing can.
 
 ### Step 2 — Build the game trio
+
+Fast path: `node tools/new-game.js <id> --title "NAME" --acc "#hex"
+--line "pitch"` generates the trio plus the live preview from
+`templates/`, patches the `<script>` tag into `index.html` and appends the
+`GAMES.push(...)` catalogue entry (picking an unused shortcut key), and
+prints the remaining manual steps. Then replace the STUB gameplay in the
+generated files — the template already wires storage, procedural audio,
+`P`/`R`/`M`, the state machine and the rAF loop, so you only write the game.
+Hand-rolling is still fine:
 
 The three files live in `games/` and reference each other relatively
 (`games/<id>.html` → `games/<id>.css` / `games/<id>.js`), so the skeleton
@@ -209,6 +225,17 @@ Everything else is automatic: the tile, footer links, product counter
 (`NN PRODUCTS IN STOCK`), keyboard shortcut (`hub-ui.js` matches
 `ev.key === GAMES[i].key`) and the random dispenser all read from this array.
 
+**Not automatic — static text you must update by hand:**
+
+- `index.html`: the `<noscript>` link list, and the hardcoded counts in the
+  hero copy / meta description ("Ten playable cans…", "10 PLAYABLE").
+- `hub/hub-catalog.js`: the `FAQ` entry "How do I add a game" ends with a
+  "Registered ids" list — add the new id.
+- `README.md`: all four tables (Step 5).
+
+`node tools/check.js` warns about a missing `<noscript>` link and verifies
+the rest.
+
 ### Step 5 — Update the README
 
 Four places, keep the tables honest:
@@ -221,12 +248,13 @@ Four places, keep the tables honest:
 
 ### Step 6 — Verify
 
-- `node --check` on `games/<id>.js` and `hub/hub-preview-<id>.js`.
-- Headless Chrome (`--dump-dom`, `--enable-logging=stderr`) on `index.html`:
-  assert the tile count grew, the new canvas exists, footer gained a link,
-  and stderr contains no `CONSOLE`/`Uncaught`/`Failed` lines.
-- Load `games/<id>.html` itself the same way and play-test by hand: menu → play →
-  die/restart → pause → mute → reload (best persisted).
+- `node tools/check.js` — covers `node --check` on every JS file, the
+  catalogue/wiring audit, and the headless-Chrome smoke load of `index.html`
+  (tile count must equal the catalogue length) plus every `games/*.html`
+  (no uncaught errors). Fix warnings too (noscript coverage).
+- Play-test `games/<id>.html` by hand: menu → play → die/restart → pause →
+  mute → reload (best persisted). Headless Chrome proves it loads, not that
+  it is fun.
 
 ### Step 7 — Format, commit, push
 
@@ -250,5 +278,7 @@ catalogue entry; README updated") and push.
 - [ ] `hub/hub-preview-<id>.js` registered + `<script>` tag before `hub/hub-shelf.js`
 - [ ] `GAMES` entry in `hub/hub-catalog.js` with an unused shortcut `key`
 - [ ] README: play table, controls table, files, storage table updated
-- [ ] `node --check` clean; headless Chrome load clean (no console errors)
+- [ ] `index.html`: noscript link list + hardcoded counts/copy updated
+- [ ] `hub-catalog.js` FAQ "Registered ids" list updated
+- [ ] `node tools/check.js` passes (exit 0, no warnings)
 - [ ] Prettier-formatted; committed and pushed

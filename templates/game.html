@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0f0d" />
+    <title>__TITLE__ — __DESC__</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/bungee/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/700.css"
+    />
+    <!-- favicon: swap for a data-URI svg in the game's palette -->
+    <link rel="stylesheet" href="__ID__.css" />
+  </head>
+  <body data-state="menu">
+    <header>
+      <div class="brand"><b>__TITLE__</b><s>__DESC__</s></div>
+      <div class="gauges">
+        <div class="g"><u>SCORE</u><b id="scoreVal">0</b></div>
+        <div class="g"><u>BEST</u><b id="bestVal">0</b></div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          ♪
+        </button>
+        <button id="btnPause" class="tool" aria-label="Pause">⏸</button>
+        <button id="btnRestart" class="tool" aria-label="Restart run">↺</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="game"></canvas>
+
+      <section class="ov" id="menu" aria-label="Main menu">
+        <div class="card">
+          <h1>__TITLE__</h1>
+          <p class="lede">
+            One-paragraph pitch: what the player does, why it is fun, how a run
+            ends. Replace this text.
+          </p>
+          <div class="diffs">
+            <button class="diff" data-diff="chill" aria-pressed="false">
+              <b>CHILL</b><span>gentle pace</span><em>no log yet</em>
+            </button>
+            <button class="diff" data-diff="normal" aria-pressed="true">
+              <b>NORMAL</b><span>the honest curve</span><em>no log yet</em>
+            </button>
+            <button class="diff" data-diff="brutal" aria-pressed="false">
+              <b>BRUTAL</b><span>no mercy</span><em>no log yet</em>
+            </button>
+          </div>
+          <div class="keys">
+            <div><kbd>A</kbd> <kbd>D</kbd> move · <kbd>SPACE</kbd> start</div>
+            <div>
+              <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+            </div>
+          </div>
+          <button class="btn" id="btnStart">START <kbd>SPACE</kbd></button>
+        </div>
+      </section>
+
+      <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+        <div class="card">
+          <h2>PAUSED</h2>
+          <div class="row"><span>SCORE</span><b id="dScore">0</b></div>
+          <button class="btn" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART</button>
+        </div>
+      </section>
+
+      <section class="ov" id="dead" aria-label="Run report" aria-hidden="true">
+        <div class="card">
+          <h2>RUN OVER</h2>
+          <div class="row"><span>SCORE</span><b id="rScore">0</b></div>
+          <div class="record" id="rRecord" hidden>NEW RECORD</div>
+          <button class="btn" id="btnAgain">AGAIN <kbd>R</kbd></button>
+        </div>
+      </section>
+    </main>
+
+    <noscript
+      ><div class="ns"><b>JavaScript is required.</b></div></noscript
+    >
+
+    <script src="__ID__.js"></script>
+  </body>
+</html>

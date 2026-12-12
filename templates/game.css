@@ -1,0 +1,202 @@
+/* SLOP FACTORY — __TITLE__ styles. Replace palette + typography to match the
+   game's art direction; keep the state-machine wiring (body[data-state]). */
+:root {
+  --acc: __ACC__;
+  --bg: #0d0f0d;
+  --ink: #e8e6da;
+  --dim: #8a8f7d;
+  --disp: "Bungee", "Arial Black", sans-serif;
+  --mono: "Space Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(232, 230, 218, 0.12);
+}
+.brand b {
+  font-family: var(--disp);
+  color: var(--acc);
+  letter-spacing: 1px;
+}
+.brand s {
+  display: block;
+  text-decoration: none;
+  color: var(--dim);
+  font-size: 11px;
+}
+.gauges {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+}
+.g u {
+  display: block;
+  color: var(--dim);
+  font-size: 10px;
+  text-decoration: none;
+}
+.g b {
+  font-size: 16px;
+}
+.tools {
+  display: flex;
+  gap: 6px;
+}
+.tool {
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: 1px solid rgba(232, 230, 218, 0.25);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+.tool[data-on="false"] {
+  opacity: 0.4;
+}
+
+#stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.ov {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(13, 15, 13, 0.82);
+  overflow: auto;
+}
+body[data-state="menu"] #menu,
+body[data-state="paused"] #pause,
+body[data-state="dead"] #dead {
+  display: flex;
+}
+.card {
+  max-width: 460px;
+  width: 100%;
+  border: 1px solid rgba(232, 230, 218, 0.2);
+  background: #12140f;
+  padding: 22px;
+  text-align: center;
+}
+.card h1,
+.card h2 {
+  font-family: var(--disp);
+  color: var(--acc);
+  margin: 0 0 10px;
+  letter-spacing: 1px;
+}
+.lede {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(232, 230, 218, 0.15);
+  font-size: 13px;
+}
+.diffs {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+.diff {
+  flex: 1;
+  background: none;
+  border: 1px solid rgba(232, 230, 218, 0.25);
+  color: var(--ink);
+  font-family: var(--mono);
+  padding: 10px 6px;
+  cursor: pointer;
+}
+.diff[aria-pressed="true"] {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+.diff b {
+  display: block;
+  font-size: 12px;
+}
+.diff span {
+  display: block;
+  color: var(--dim);
+  font-size: 10px;
+  margin: 4px 0;
+}
+.diff em {
+  display: block;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--dim);
+}
+.keys {
+  color: var(--dim);
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+kbd {
+  border: 1px solid rgba(232, 230, 218, 0.3);
+  padding: 1px 5px;
+  font-size: 10px;
+}
+.btn {
+  background: var(--acc);
+  border: none;
+  color: #0d0f0d;
+  font-family: var(--disp);
+  padding: 12px 22px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.btn.ghost {
+  background: none;
+  border: 1px solid rgba(232, 230, 218, 0.3);
+  color: var(--ink);
+  font-family: var(--mono);
+}
+.record {
+  color: var(--acc);
+  font-weight: 700;
+  margin: 10px 0;
+}
+.ns {
+  padding: 20px;
+  text-align: center;
+}
