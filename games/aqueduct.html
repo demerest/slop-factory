@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#17100a" />
+    <title>AQUEDUCT — dig channels, guide the flood home</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/rubik-mono-one/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/700.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2317100a'/><path d='M4 20h9l3 5h12v3H14l-3-5H4z' fill='%23c9a24b'/><path d='M16 3c3.5 4.6 5.5 7.6 5.5 10a5.5 5.5 0 1 1-11 0c0-2.4 2-5.4 5.5-10z' fill='%2341c9e8'/></svg>"
+    />
+    <link rel="stylesheet" href="aqueduct.css" />
+  </head>
+  <body data-state="menu">
+    <header>
+      <div class="brand">
+        <b>AQUEDUCT</b><s>sluice station 011 · dig the flood home</s>
+      </div>
+      <div class="gauges">
+        <div class="g"><u>Litres</u><b id="scoreVal">0</b></div>
+        <div class="g"><u>Best</u><b id="bestVal">0</b></div>
+        <div class="g"><u>Stratum</u><b id="levelVal">1</b></div>
+        <div class="g tube-g">
+          <u>Clock</u><b id="timerVal">--</b>
+          <i class="tube"><s id="timerFill"></s></i>
+        </div>
+        <div class="g tube-g">
+          <u>Quota</u><b id="quotaVal">0</b>
+          <i class="tube"><s id="quotaFill"></s></i>
+        </div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          ♪
+        </button>
+        <button id="btnPause" class="tool" aria-label="Pause">⏸</button>
+        <button id="btnRestart" class="tool" aria-label="Restart run">↺</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="game"></canvas>
+
+      <section class="ov" id="menu" aria-label="Main menu">
+        <div class="card">
+          <div class="tag">WORK ORDER №011 — STRATUM WORKS</div>
+          <h1>AQUEDUCT</h1>
+          <p class="lede">
+            The spout never stops. Carve channels through the wet strata and let
+            gravity do the accounting: every drop that reaches the collection
+            vat is a litre billed, every drop that pools, steams or drowns in
+            lava is a litre lost. Fill the quota before the clock runs dry and
+            the next stratum opens — stone gets meaner, lava gets closer, and
+            the vat never asks twice.
+          </p>
+          <div class="diffs">
+            <button class="diff" data-diff="drizzle" aria-pressed="false">
+              <b>DRIZZLE</b><span>long clock, soft quotas</span
+              ><em>no log yet</em>
+            </button>
+            <button class="diff" data-diff="downpour" aria-pressed="true">
+              <b>DOWNPOUR</b><span>the honest curve</span><em>no log yet</em>
+            </button>
+            <button class="diff" data-diff="cloudburst" aria-pressed="false">
+              <b>CLOUDBURST</b><span>drought clock, fat quotas</span
+              ><em>no log yet</em>
+            </button>
+          </div>
+          <div class="keys">
+            <div><kbd>drag</kbd> carve the strata · <kbd>space</kbd> start</div>
+            <div>
+              <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+            </div>
+          </div>
+          <button class="btn" id="btnStart">
+            OPEN THE SLUICE <kbd>SPACE</kbd>
+          </button>
+        </div>
+      </section>
+
+      <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+        <div class="card">
+          <div class="tag">SLUICE HELD — PUMP IDLE</div>
+          <h2>PAUSED</h2>
+          <div class="row">
+            <span>LITRES BILLABLE</span><b id="dScore">0</b>
+          </div>
+          <button class="btn" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART</button>
+        </div>
+      </section>
+
+      <section class="ov" id="dead" aria-label="Run report" aria-hidden="true">
+        <div class="card">
+          <div class="tag">INCIDENT REPORT — CLOCK RAN DRY</div>
+          <h2>SHIFT OVER</h2>
+          <div class="row">
+            <span>LITRES BILLABLE</span><b id="rScore">0</b>
+          </div>
+          <div class="record" id="rRecord" hidden>NEW STATION RECORD</div>
+          <button class="btn" id="btnAgain">NEXT SHIFT <kbd>R</kbd></button>
+        </div>
+      </section>
+    </main>
+
+    <noscript
+      ><div class="ns"><b>JavaScript is required.</b></div></noscript
+    >
+
+    <script src="aqueduct.js"></script>
+  </body>
+</html>
