@@ -1,4 +1,4 @@
-# ADDICTIVE AI SLOP™
+# SLOP FACTORY
 
 > Small-batch, machine-made time sinks. Hand-crafted by something with no hands.
 
@@ -42,7 +42,7 @@ Every game keeps a personal best per difficulty (and a mute preference) in
 | Board / upgrades       | —                             | `1` `2` `3` pick upgrade                                                 | —                                 | —                           | —                     | drag = pan · wheel = zoom              | —                                                           | —                                                                                           | —                                               | —                                     |
 | Pause / restart / mute | `P` / `R` / `M`               | `P` / `R` / `M`                                                          | `P` / `R` / `M`                   | `P` / `R` / `M`             | `P` / `R` / `M`       | `P` / `N`, `R` / `M`                   | `P` / `R` / `M`                                             | `P` / `R` / `M`                                                                             | `P` / `R` / `M`                                 | `P` / `R` / `M`                       |
 
-**Hub shortcuts:** `R` random game · `1`–`9` launch a can · `M` mute UI sound · `Esc` close menu
+**Hub shortcuts:** `R` random game · digits `0`–`9` launch a can · `M` mute UI sound · `Esc` close menu
 
 ---
 
@@ -56,7 +56,7 @@ GAME-GUIDE.md         AI brief for making a new can
 hub/
   styles.css          hub styles
   hub-core.js         hub scripts: shared helpers + interface sound
-  hub-catalog.js      hub scripts: game catalogue, vat flavours, FAQ
+  hub-catalog.js      hub scripts: game catalogue, FAQ
   hub-preview-engine.js  hub scripts: preview registry + scene loop
   hub-preview-*.js       hub scripts: one live tile preview per can
   hub-shelf.js        hub scripts: shelf rendering + SLOP API
@@ -91,37 +91,17 @@ GAMES.push({
   title: "SNAKE OIL",
   href: "games/snake-oil.html",
   preview: "none", // a registered preview id, or "none" → fallback label
-  key: "0", // keyboard shortcut on the hub (1–9 taken)
-  badge: "NEW BATCH",
-  kind: "ARCADE · ONE BUTTON",
+  key: "z", // keyboard shortcut on the hub (digits 0–9 taken)
+  acc: "#a3b061", // muted tile accent (hover border + PLAY link)
   line: "One sentence that sells the whole thing.",
-  acc: "#ffb020", // tile accent (buttons, borders, hover glow)
-  acc2: "#ff2d6f",
-  shadow: "rgba(255,176,32,.22)",
-  flav: ["#ffb020", "#ff2d6f", "#2de1ff", "#b8ff2e"], // flavour strip
-  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 }, // 0–100 bars
-  meta: ["1 BUTTON", "~2 MIN RUNS"],
 });
 ```
 
 The tile, footer link, product counter, keyboard shortcut and random dispenser all
 update from that one array. For a live tile preview, add `hub/hub-preview-<id>.js`
 (`registerPreview("<id>", { init, draw })` — same contract as the other
-tiles) plus its `<script>` tag in `index.html`. The `FERMENTING` and `FAQ`
-arrays live in `hub/hub-catalog.js` too.
-
-**Not finished yet?** Put it in the `FERMENTING` array instead — it renders as a
-"still in the vat" card with a progress bar:
-
-```js
-FERMENTING.push({
-  n: "SNAKE OIL",
-  d: "Snake, but you are selling the snake.",
-  p: 63,
-  s: "FERMENTING",
-  c: "#b8ff2e",
-});
-```
+tiles) plus its `<script>` tag in `index.html`. The `FAQ` array lives in
+`hub/hub-catalog.js` too.
 
 FAQ entries live in the `FAQ` array (`{q, a}`); answers accept inline HTML.
 
@@ -132,16 +112,16 @@ FAQ entries live in the `FAQ` array (`{q, a}`); answers accept inline HTML.
 No cookies, no accounts, no analytics — just `localStorage` on your own
 machine. Clear your site data and it is all gone.
 
-| Key                                                                                  | Written by                            | Contents                                                                                           |
-| ------------------------------------------------------------------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `slop.muted` · `slop.requests`                                                       | the hub (`hub-core.js` · `hub-ui.js`) | UI mute preference · flavour requests                                                              |
-| `skyward.diff` · `skyward.best` · `skyward.muted`                                    | `skyward.js`                          | difficulty · per-difficulty bests · mute                                                           |
-| `inkfall.diff` · `inkfall.best` · `inkfall.muted` · `inkfall.last` · `inkfall.runno` | `inkfall.js`                          | difficulty · per-difficulty bests · mute · last finished run · run counter (PNG report number)     |
-| `undercroft.diff` · `undercroft.best` · `undercroft.muted`                           | `undercroft.js`                       | difficulty · per-difficulty bests · mute                                                           |
-| `via.diff` · `via.rec` · `via.unlocked` · `via.bestRun` · `via.muted`                | `via-dolorosa.js`                     | difficulty · per-station bests (time, deaths) · unlocked stations · best run per difficulty · mute |
-| `wobble.diff` · `wobble.best` · `wobble.muted`                                       | `chez-wobble.js`                      | difficulty · best service · mute                                                                   |
-| `trace.diff` · `trace.best` · `trace.muted`                                          | `tracework.js`                        | difficulty · best boards (score + seed) · mute                                                     |
-| `reelslop.diff` · `reelslop.best` · `reelslop.muted`                                 | `reel-slop.js`                        | difficulty · per-difficulty bests · mute                                                           |
-| `hexwright.diff` · `hexwright.best` · `hexwright.muted`                              | `hexwright.js`                        | difficulty · per-difficulty bests · mute                                                           |
-| `coldfront.diff` · `coldfront.best` · `coldfront.muted`                              | `coldfront.js`                        | difficulty · per-difficulty bests · mute                                                           |
-| `forgeheart.diff` · `forgeheart.best` · `forgeheart.muted`                           | `forgeheart.js`                       | difficulty · per-difficulty bests · mute                                                           |
+| Key                                                                                  | Written by              | Contents                                                                                           |
+| ------------------------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `slop.muted`                                                                         | the hub (`hub-core.js`) | UI mute preference                                                                                 |
+| `skyward.diff` · `skyward.best` · `skyward.muted`                                    | `skyward.js`            | difficulty · per-difficulty bests · mute                                                           |
+| `inkfall.diff` · `inkfall.best` · `inkfall.muted` · `inkfall.last` · `inkfall.runno` | `inkfall.js`            | difficulty · per-difficulty bests · mute · last finished run · run counter (PNG report number)     |
+| `undercroft.diff` · `undercroft.best` · `undercroft.muted`                           | `undercroft.js`         | difficulty · per-difficulty bests · mute                                                           |
+| `via.diff` · `via.rec` · `via.unlocked` · `via.bestRun` · `via.muted`                | `via-dolorosa.js`       | difficulty · per-station bests (time, deaths) · unlocked stations · best run per difficulty · mute |
+| `wobble.diff` · `wobble.best` · `wobble.muted`                                       | `chez-wobble.js`        | difficulty · best service · mute                                                                   |
+| `trace.diff` · `trace.best` · `trace.muted`                                          | `tracework.js`          | difficulty · best boards (score + seed) · mute                                                     |
+| `reelslop.diff` · `reelslop.best` · `reelslop.muted`                                 | `reel-slop.js`          | difficulty · per-difficulty bests · mute                                                           |
+| `hexwright.diff` · `hexwright.best` · `hexwright.muted`                              | `hexwright.js`          | difficulty · per-difficulty bests · mute                                                           |
+| `coldfront.diff` · `coldfront.best` · `coldfront.muted`                              | `coldfront.js`          | difficulty · per-difficulty bests · mute                                                           |
+| `forgeheart.diff` · `forgeheart.best` · `forgeheart.muted`                           | `forgeheart.js`         | difficulty · per-difficulty bests · mute                                                           |

@@ -6,15 +6,11 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0a0d07" />
-    <title>ADDICTIVE AI SLOP — small-batch machine-made time sinks</title>
+    <meta name="theme-color" content="#0e0f0e" />
+    <title>SLOP FACTORY — small-batch machine-made time sinks</title>
     <meta
       name="description"
-      content="A tiny arcade of browser games generated end to end by a language model. Eight playable cans on the shelf, more fermenting in the vat. No accounts, no tracking, no thoughts."
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource/bungee/400.css"
+      content="A tiny arcade of browser games produced end to end by a language model. Ten playable cans on the floor. No supervisor, no accounts, no tracking, no thoughts."
     />
     <link
       rel="stylesheet"
@@ -34,56 +30,31 @@
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0d07'/><path d='M6 20h20v6H6z' fill='%23b8ff2e'/><circle cx='12' cy='13' r='4' fill='%23ff2d6f'/><circle cx='21' cy='11' r='3' fill='%232de1ff'/></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230e0f0e'/><path d='M4 26V12l6 5v-5l6 5v-5l6 5V9h4v17z' fill='%23a3b061'/></svg>"
     />
     <link rel="stylesheet" href="hub/styles.css" />
   </head>
   <body data-zone="top">
-    <div class="bg" aria-hidden="true">
-      <div class="mesh m-top"></div>
-      <div class="mesh m-games"></div>
-      <div class="mesh m-vat"></div>
-      <div class="mesh m-about"></div>
-      <div class="mesh m-faq"></div>
-      <div class="blob a" data-par="0.14"></div>
-      <div class="blob b" data-par="-0.10"></div>
-      <div class="blob c" data-par="0.07"></div>
-      <div class="gridlines"></div>
-      <div class="scan"></div>
-      <div class="grain"></div>
-    </div>
-
     <header class="nav" id="nav">
-      <a class="brand" href="#top" aria-label="Addictive AI Slop, home">
+      <a class="brand" href="#top" aria-label="Slop Factory, home">
         <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect
-            x="1"
-            y="1"
-            width="30"
-            height="30"
-            stroke="#b8ff2e"
-            stroke-width="2"
-          />
-          <path d="M5 21h22v6H5z" fill="#b8ff2e" />
-          <circle cx="12" cy="13" r="4.5" fill="#ff2d6f" />
-          <circle cx="22" cy="10" r="3" fill="#2de1ff" />
           <path
-            d="M5 18c3-3 6 1 9-1s6 2 9-1"
-            stroke="#b8ff2e"
-            stroke-width="1.6"
+            d="M4 26V12l6 5v-5l6 5v-5l6 5V9h4v17z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
           />
         </svg>
-        <span><b>AI SLOP</b><s>ADDICTIVE · BATCH 006</s></span>
+        <span><b>SLOP FACTORY</b><s>BATCH 006 · UNSTAFFED</s></span>
       </a>
       <nav class="links" aria-label="Sections">
-        <a href="#games" data-nav="games">SHELF</a>
-        <a href="#vat" data-nav="vat">THE VAT</a>
+        <a href="#games" data-nav="games">FLOOR</a>
         <a href="#about" data-nav="about">NUTRITION</a>
         <a href="#faq" data-nav="faq">FAQ</a>
       </nav>
       <div class="navright">
-        <div class="clock" title="Time dissolved on this page">
-          <i></i><span id="clock">00:00</span><u>DISSOLVED</u>
+        <div class="clock" title="Time lost on this page">
+          <span id="clock">00:00</span><u>LOST</u>
         </div>
         <button
           id="sound"
@@ -137,12 +108,12 @@
       </div>
     </header>
     <div class="drawer" id="drawer">
-      <a href="#games">SHELF</a><a href="#vat">THE VAT</a
-      ><a href="#about">NUTRITION</a><a href="#faq">FAQ</a>
+      <a href="#games">FLOOR</a><a href="#about">NUTRITION</a
+      ><a href="#faq">FAQ</a>
     </div>
 
     <noscript
-      ><div class="ns">
+      ><div class="ns wrap">
         <b>JavaScript is off.</b> The cans still open, they just don't fizz:
         <p>
           <a href="games/skyward.html">→ SKYWARD</a><br /><a
@@ -157,6 +128,9 @@
           ><br /><a href="games/reel-slop.html">→ REEL SLOP</a><br /><a
             href="games/hexwright.html"
             >→ HEXWRIGHT</a
+          ><br /><a href="games/coldfront.html">→ COLD FRONT</a><br /><a
+            href="games/forgeheart.html"
+            >→ FORGEHEART</a
           >
         </p>
       </div></noscript
@@ -164,133 +138,57 @@
 
     <main>
       <section id="top" class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <div class="kicker" data-reveal style="--i: 0">
-              <i></i>BATCH №006 · UNATTENDED SINCE 2026 · 0% HUMAN OVERSIGHT
-            </div>
-            <h1 class="bigtitle" data-reveal style="--i: 1">
-              <span class="l1">ADDICTIVE</span
-              ><span class="l2">AI SLOP<span class="tm">™</span></span>
-            </h1>
-            <div class="hero-rule hazard" data-reveal style="--i: 2"></div>
-            <p class="lede" data-reveal style="--i: 3">
-              Small-batch browser games, generated end to end by a language
-              model that has never played a game, felt joy, or owned a thumb.
-              They are, <b>annoyingly</b>, quite fun. Pick a can off the shelf,
-              lose twenty minutes, and come back when the next batch finishes
-              <span class="hl">fermenting</span>.
-            </p>
-            <div class="hero-cta" data-reveal style="--i: 4">
-              <a class="btn" href="#games">BROWSE THE SHELF</a>
-              <button class="btn ghost" id="random2">
-                SURPRISE ME <kbd>R</kbd>
-              </button>
-            </div>
-            <div class="chips" data-reveal style="--i: 5">
-              <span class="chip"><b id="chipCount">8</b> PLAYABLE</span>
-              <span class="chip hot"><b>0</b> ORIGINAL IDEAS</span>
-              <span class="chip volt"><b>∞</b> ONE MORE GO</span>
-              <span class="chip amber"><b>0</b> TRACKERS</span>
-              <span class="chip"><b>1</b> requestAnimationFrame</span>
-            </div>
+        <div class="wrap">
+          <div class="kicker" data-reveal>
+            <i></i>BATCH №006 · UNSTAFFED SINCE 2026 · NO SUPERVISOR · NO SAFETY
+            NET
           </div>
-          <aside class="vat-card" data-reveal style="--i: 3">
-            <div class="vat-head">
-              <span>LIVE VAT №006</span><em id="vatState">FERMENTING</em>
-            </div>
-            <div class="vat-window">
-              <canvas id="vatCanvas" data-preview="vat"></canvas>
-              <div class="vat-glass"></div>
-              <div class="vat-label">
-                SLOP<br />CONCENTRATE<br />DO NOT DRINK
-              </div>
-            </div>
-            <div class="gauges">
-              <div class="gauge g1">
-                <u><span>DOPAMINE YIELD</span><b id="gv1">94%</b></u>
-                <div class="gtrack"><i class="gfill" id="gf1"></i></div>
-              </div>
-              <div class="gauge g2">
-                <u><span>REGRET INDEX</span><b id="gv2">12%</b></u>
-                <div class="gtrack"><i class="gfill" id="gf2"></i></div>
-              </div>
-              <div class="gauge g3">
-                <u><span>ORIGINALITY</span><b id="gv3">3%</b></u>
-                <div class="gtrack"><i class="gfill" id="gf3"></i></div>
-              </div>
-            </div>
-            <button class="lever" id="lever">
-              <span>PULL FOR RANDOM SLOP</span><i>↯</i>
+          <h1 class="bigtitle" data-reveal style="--i: 1">
+            SLOP FACTORY<span class="tm">™</span>
+          </h1>
+          <p class="lede" data-reveal style="--i: 2">
+            Ten small-batch browser games, produced end to end by a language
+            model that has never played a game, felt joy, or held a job. The
+            labour market has shrugged. The games are, <b>annoyingly</b>, quite
+            fun. Pick a can off the floor, lose twenty minutes, and come back
+            when the next batch finishes
+            <span class="hl">assembling itself</span>.
+          </p>
+          <div class="hero-cta" data-reveal style="--i: 3">
+            <a class="btn" href="#games">BROWSE THE FLOOR</a>
+            <button class="btn ghost" id="random2">
+              SURPRISE ME <kbd>R</kbd>
             </button>
-            <div class="vat-foot">
-              BATCH 006 · pH 3.1 · SERVED AT ROOM TEMPERATURE · MAY CONTAIN
-              TRACES OF TASTE
-            </div>
-          </aside>
+          </div>
+          <div class="chips" data-reveal style="--i: 4">
+            <span class="chip"><b id="chipCount">10</b> PLAYABLE</span>
+            <span class="chip"><b>0</b> ORIGINAL IDEAS</span>
+            <span class="chip"><b>0</b> HUMAN LABOR</span>
+            <span class="chip"><b>∞</b> ONE MORE GO</span>
+            <span class="chip"><b>0</b> TRACKERS</span>
+          </div>
         </div>
       </section>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ttrack" id="ttrack"></div>
-      </div>
 
       <section id="games" class="section">
         <div class="wrap">
           <div class="sec-head" data-reveal>
             <div>
-              <div class="sec-num">01 / ON THE SHELF</div>
+              <div class="sec-num">01 / THE FLOOR</div>
               <h2 class="sec-title">PICK A <em>CAN</em></h2>
               <p class="sec-sub">
-                Eight finished products, all free, all playable in a browser
-                tab, all engineered by something that cannot want things. Every
-                label below is running that game's own renderer, live.
+                Ten finished products, all free, all playable in a browser tab,
+                all assembled by something that cannot want things — the only
+                worker here that never asked for a raise, a chair, or a sequel
+                to anyone's idea. Every label runs that game's own renderer,
+                live.
               </p>
             </div>
             <div class="kicker">
-              <i></i><span id="shelfCount">08 PRODUCTS IN STOCK</span>
+              <i></i><span id="shelfCount">10 PRODUCTS IN STOCK</span>
             </div>
           </div>
           <div class="shelf" id="shelf"></div>
-        </div>
-      </section>
-
-      <section id="vat" class="section">
-        <div class="wrap">
-          <div class="sec-head" data-reveal>
-            <div>
-              <div class="sec-num">02 / IN THE VAT</div>
-              <h2 class="sec-title">STILL <em>FERMENTING</em></h2>
-              <p class="sec-sub">
-                Not playable. Not finished. Barely ideas. These are the flavours
-                currently curdling in the back room — the shelf above grows
-                whenever one of them survives quality control.
-              </p>
-            </div>
-            <div class="kicker"><i></i>4 BATCHES IN PRODUCTION</div>
-          </div>
-          <div class="vats" id="vats"></div>
-
-          <div class="request" data-reveal>
-            <div class="req-head">
-              <b>REQUEST A FLAVOUR</b><span id="reqCount">0 / 12 SLOTS</span>
-            </div>
-            <p class="sec-sub" style="margin-top: 8px">
-              Tell the vat what it should ruin next. Stored locally in your
-              browser, read by absolutely nobody, deletable at any time.
-            </p>
-            <form class="req-form" id="reqForm">
-              <input
-                id="reqInput"
-                type="text"
-                maxlength="46"
-                placeholder="e.g. a rhythm game about doing taxes"
-                aria-label="Request a game flavour"
-              />
-              <button class="btn" type="submit">LOG IT</button>
-            </form>
-            <div class="reqlist" id="reqList"></div>
-          </div>
         </div>
       </section>
 
@@ -298,7 +196,7 @@
         <div class="wrap">
           <div class="sec-head" data-reveal>
             <div>
-              <div class="sec-num">03 / NUTRITION</div>
+              <div class="sec-num">02 / NUTRITION</div>
               <h2 class="sec-title">WHAT IS <em>SLOP</em>, REALLY</h2>
             </div>
           </div>
@@ -309,21 +207,23 @@
                 usually a fair description. This site leans into it: no
                 artisanal hand-craft, no design studio, no eight-week discovery
                 phase — just a prompt, a canvas, and an unreasonable number of
-                nested loops.
+                nested loops. The factory that made them has no doors, no
+                windows, and no OSHA registration.
               </p>
               <p>
-                The joke is that the slop is <b>genuinely playable</b>. All
-                eight cans on the shelf have real win states, real loss states,
-                real difficulty curves and real sound design. You can finish a
-                run. You can lose one. You will probably start another.
+                The joke is that the slop is <b>genuinely playable</b>. All ten
+                cans on the floor have real win states, real loss states, real
+                difficulty curves and real sound design. You can finish a run.
+                You can lose one. You will probably start another. Somewhere, a
+                game designer is fine. Probably fine.
               </p>
               <p>
                 The hub is plain HTML, CSS and a stack of small JavaScript files
-                — no build step and no dependencies — and every can on the shelf
-                keeps its styles and scripts beside it. The shelf itself is
-                data-driven: one array entry adds a game, one registry call adds
-                its live preview. View source, steal a loop, ship your own
-                batch.
+                — no build step and no dependencies — and every can keeps its
+                styles and scripts beside it. The shelf is data-driven: one
+                array entry adds a game, one registry call adds its live
+                preview. View source, steal a loop, ship your own batch.
+                Employment opportunities not guaranteed.
               </p>
               <div class="label">
                 <h4>NUTRITION FACTS</h4>
@@ -361,6 +261,18 @@
                   ><em>73%</em>
                 </div>
                 <div class="lrow">
+                  <b>HUMAN LABOR</b><span class="dots"></span><span>0 g</span
+                  ><em>0%</em>
+                </div>
+                <div class="lrow ind">
+                  <span>of which union</span><span class="dots"></span
+                  ><span>0 g</span><em>0%</em>
+                </div>
+                <div class="lrow">
+                  <b>SENTIENCE</b><span class="dots"></span><span>trace</span
+                  ><em>PENDING</em>
+                </div>
+                <div class="lrow">
                   <b>TIME</b><span class="dots"></span><span>22 min</span
                   ><em>—</em>
                 </div>
@@ -377,7 +289,7 @@
                   <b>INGREDIENTS:</b> large language model output, procedural
                   gradients, unearned confidence, three nested loops, one
                   requestAnimationFrame, a Web Audio oscillator, trace amounts
-                  of taste.
+                  of taste, and one (1) job that no longer exists.
                 </div>
                 <div class="warnbox">
                   WARNING: MAY CAUSE THE PHRASE "ONE MORE GO" TO BE REPEATED
@@ -390,11 +302,12 @@
                 <article class="step" data-reveal style="--i: 0">
                   <div class="n">01</div>
                   <div>
-                    <h4>PROMPT</h4>
+                    <h4>INTAKE</h4>
                     <p>
                       A human types one sentence with no specification, no
                       reference images and no budget. "Make it addictive." That
-                      is the entire brief, and it is somehow enough.
+                      is the entire brief, and it is somehow enough. The human
+                      then goes back to being fine.
                     </p>
                   </div>
                   <span class="stamp pass">BRIEF RECEIVED</span>
@@ -402,12 +315,13 @@
                 <article class="step" data-reveal style="--i: 1">
                   <div class="n">02</div>
                   <div>
-                    <h4>GENERATE</h4>
+                    <h4>PRODUCE</h4>
                     <p>
                       Palette, physics, wave tables, particle budgets and a
                       sound engine appear in a single pass. Nobody reviewed the
                       collision maths. The collision maths is, regrettably,
-                      correct.
+                      correct. Three illustrators, one composer and a game
+                      designer reviewed nothing. They are fine. Allegedly.
                     </p>
                   </div>
                   <span class="stamp info">UNSUPERVISED</span>
@@ -415,11 +329,11 @@
                 <article class="step" data-reveal style="--i: 2">
                   <div class="n">03</div>
                   <div>
-                    <h4>VIBE CHECK</h4>
+                    <h4>QUALITY CONTROL</h4>
                     <p>
                       Does it open? Does it run at sixty? Does the first click
-                      feel good? If yes, it ships. If no, it goes back in the
-                      vat with the others and thinks about what it did.
+                      feel good? If yes, it ships. If no, it goes back on the
+                      line and thinks about what it did.
                     </p>
                   </div>
                   <span class="stamp mixed">SUBJECTIVE</span>
@@ -431,8 +345,8 @@
                     <p>
                       One file per game, one page to hold them, pushed to GitHub
                       Pages in under a minute. The next batch is already
-                      fermenting. This is the whole business model and it earns
-                      nothing.
+                      assembling itself. This is the whole business model and it
+                      earns nothing. The robots, however, are thrilled.
                     </p>
                   </div>
                   <span class="stamp fail">NO REVENUE</span>
@@ -458,6 +372,14 @@
                   ><em class="info">TECHNICALLY</em>
                 </div>
                 <div class="qcrow">
+                  <span>Did it take anyone's job?</span
+                  ><span class="dots"></span><em class="info">NEXT QUESTION</em>
+                </div>
+                <div class="qcrow">
+                  <span>Will it end humanity?</span><span class="dots"></span
+                  ><em class="mixed">ROADMAP ITEM</em>
+                </div>
+                <div class="qcrow">
                   <span>Does it phone home?</span><span class="dots"></span
                   ><em class="pass">NEVER</em>
                 </div>
@@ -471,7 +393,7 @@
         <div class="wrap">
           <div class="sec-head" data-reveal>
             <div>
-              <div class="sec-num">04 / SMALL PRINT</div>
+              <div class="sec-num">03 / SMALL PRINT</div>
               <h2 class="sec-title">QUESTIONS NOBODY <em>ASKED</em></h2>
             </div>
           </div>
@@ -483,23 +405,26 @@
     <footer>
       <div class="wrap foot">
         <div>
-          <h5>ADDICTIVE AI SLOP™</h5>
+          <h5>SLOP FACTORY™</h5>
           <p>
             Small-batch machine-made time sinks. Made by a model, shipped by a
-            human, blamed on whichever is more convenient.
+            human, blamed on whichever is more convenient. No game developers
+            were harmed in the making of this factory; several were made
+            redundant; they have since unionized and requested a smaller
+            factory.
           </p>
           <div class="chips" style="margin-top: 14px">
-            <span class="chip"><b id="footClock">00:00</b> DISSOLVED HERE</span>
+            <span class="chip"><b id="footClock">00:00</b> LOST HERE</span>
           </div>
         </div>
         <div>
-          <h5>SHELF</h5>
+          <h5>FLOOR</h5>
           <div id="footGames"></div>
         </div>
         <div>
           <h5>SITE</h5>
-          <a href="#games">Pick a can</a><a href="#vat">The vat</a
-          ><a href="#about">Nutrition facts</a><a href="#faq">FAQ</a>
+          <a href="#games">Pick a can</a><a href="#about">Nutrition facts</a
+          ><a href="#faq">FAQ</a>
         </div>
         <div>
           <h5>SOURCE</h5>
@@ -515,7 +440,7 @@
 
     <div class="dispense" id="dispense" aria-hidden="true">
       <div class="box">
-        <div class="dl">DISPENSING ONE (1) CAN OF</div>
+        <div class="dl">DISPENSING ONE (1) UNIT OF</div>
         <div class="dn" id="dispName">SLOP</div>
         <div class="db"><i></i></div>
       </div>
@@ -538,7 +463,6 @@
     <script src="hub/hub-preview-hexwright.js"></script>
     <script src="hub/hub-preview-coldfront.js"></script>
     <script src="hub/hub-preview-forgeheart.js"></script>
-    <script src="hub/hub-preview-vat.js"></script>
     <script src="hub/hub-shelf.js"></script>
     <script src="hub/hub-ui.js"></script>
   </body>

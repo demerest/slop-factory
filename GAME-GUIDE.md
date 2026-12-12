@@ -106,10 +106,9 @@ the existing cans do not cover.
 ### Step 1 — Design decision (write it down first)
 
 One paragraph covering: genre + core verb, input scheme, run structure
-(length, difficulty, scoring, failure), art direction + palette (4 colors
-minimum for the tile strip), and the one-sentence pitch that will become the
-catalogue `line`. Check it against §1 — mechanically and visually distinct
-from every existing can.
+(length, difficulty, scoring, failure), art direction + palette, and the
+one-sentence pitch that will become the catalogue `line`. Check it against
+§1 — mechanically and visually distinct from every existing can.
 
 ### Step 2 — Build the game trio
 
@@ -200,28 +199,15 @@ literal):
   title: "SNAKE OIL",           // display name, uppercase
   href: "games/snake-oil.html", // exact lowercase filename inside games/
   preview: "snake-oil",         // registered preview id, or "none"
-  key: "9",                     // hub shortcut digit — next free one
-  badge: "NEW BATCH",           // short marketing tag on the tile
-  kind: "ARCADE · ONE BUTTON",  // uppercase, " · " separated
+  key: "z",                     // hub shortcut — any unused key (digits 0–9 taken)
+  acc: "#a3b061",               // muted tile accent (hover border + PLAY link)
   line: "One sentence that sells the whole thing.",
-  acc: "#ffb020",               // tile accent (buttons, borders, hover glow)
-  acc2: "#ff2d6f",
-  shadow: "rgba(255,176,32,.22)", // glow color, must match acc
-  flav: ["#ffb020", "#ff2d6f", "#2de1ff", "#b8ff2e"], // 4-color flavour strip
-  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },      // 0–100 bars
-  meta: ["1 BUTTON", "~2 MIN RUNS"],                   // 3–4 short chips
 }
 ```
 
 Everything else is automatic: the tile, footer links, product counter
 (`NN PRODUCTS IN STOCK`), keyboard shortcut (`hub-ui.js` matches
 `ev.key === GAMES[i].key`) and the random dispenser all read from this array.
-An odd product count automatically promotes the newest can to a full-width
-feature tile — no action needed.
-
-Not ready to ship? Put it in the `FERMENTING` array in `hub-catalog.js`
-instead (`{ n, d, p, s, c }` — name, description, progress %, status,
-color); it renders as a "still in the vat" card and takes no shelf slot.
 
 ### Step 5 — Update the README
 
@@ -262,7 +248,7 @@ catalogue entry; README updated") and push.
 - [ ] Input is ergonomic (hold-to-sweep, short drags, touch-reachable)
 - [ ] Effects are thematic and varied; key events feel impactful
 - [ ] `hub/hub-preview-<id>.js` registered + `<script>` tag before `hub/hub-shelf.js`
-- [ ] `GAMES` entry in `hub/hub-catalog.js` with a free `key` digit
+- [ ] `GAMES` entry in `hub/hub-catalog.js` with an unused shortcut `key`
 - [ ] README: play table, controls table, files, storage table updated
 - [ ] `node --check` clean; headless Chrome load clean (no console errors)
 - [ ] Prettier-formatted; committed and pushed
