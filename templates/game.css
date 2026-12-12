@@ -1,5 +1,10 @@
 /* SLOP FACTORY — __TITLE__ styles. Replace palette + typography to match the
-   game's art direction; keep the state-machine wiring (body[data-state]). */
+   game's art direction; keep the state-machine wiring (body[data-state]).
+
+   NOT ship-as-is: the header gauges, centered .card overlays and .diff rows
+   are placeholder chrome. Re-skin the layout itself to this can's visual
+   language — re-tinting these defaults is not differentiation (GAME-GUIDE
+   §1 "Scaffold chrome is not a design"). */
 :root {
   --acc: __ACC__;
   --bg: #0d0f0d;

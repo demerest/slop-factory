@@ -52,6 +52,12 @@ occupy a cell of the design space the existing cans do not cover.
   Do not reuse another can's maths, palette, or preview renderer code.
 - **Run structure** differs: different pacing, scoring, failure mode, or
   progression shape than the nearest existing can.
+- **Scaffold chrome is not a design:** `templates/` ships a default header,
+  card overlays and one `tone()` oscillator helper so the plumbing runs out
+  of the box. A shipped can must re-skin its UI language (layout, type,
+  overlay style) and build its own sound character — re-tinting the template
+  chrome or shipping the bare tone helper as the whole soundtrack fails the
+  visual and thematic rules above.
 
 ---
 
@@ -70,7 +76,10 @@ occupy a cell of the design space the existing cans do not cover.
 4. **Canvas 2D + `requestAnimationFrame`** for the play field. Vanilla JS.
 5. **Sound is procedural WebAudio only** — oscillators/noise generated at
    runtime. Never reference or embed audio files. Copy the pattern from
-   `tracework.js` (lazy `AudioContext`, master gain, mute flag).
+   `tracework.js` (lazy `AudioContext`, master gain, mute flag). The
+   single-oscillator `tone()` helper is a floor, not a style: each can gets
+   its own sound character (noise beds, filtered bursts, layered stingers)
+   per the thematic-effects rule.
 6. **Persistence** via `localStorage`, keys prefixed per game
    (`<prefix>.diff`, `<prefix>.best`, `<prefix>.muted`), wrapped in
    try/catch like the hub's `store`/`load` in `hub-core.js`. Personal best
