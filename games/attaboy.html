@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2a5fd0" />
+    <title>ATTA-BOY OS — an award ceremony for people who clicked things</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%238ec9ee'/><path d='M0 25q9-7 17-3t15-3v13H0z' fill='%237ab35c'/><path d='M12 6h8v3.5a4 4 0 0 1-8 0z' fill='%23e8b83a'/><rect x='15' y='13' width='2' height='3' fill='%23e8b83a'/><rect x='12' y='16' width='8' height='2' fill='%23e8b83a'/></svg>"
+    />
+    <link rel="stylesheet" href="attaboy.css" />
+  </head>
+  <body data-state="menu">
+    <header>
+      <div class="brand">
+        <b>ATTA-BOY OS</b><s>achievement subsystem v1.0 — unlicensed</s>
+      </div>
+      <div class="gauges">
+        <div class="g"><u>AP</u><b id="scoreVal">0</b></div>
+        <div class="g"><u>BEST</u><b id="bestVal">0</b></div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          ♪
+        </button>
+        <button id="btnPause" class="tool" aria-label="Pause">⏸</button>
+        <button id="btnRestart" class="tool" aria-label="Restart run">↺</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="game"></canvas>
+
+      <section class="ov" id="menu" aria-label="Main menu">
+        <div class="card">
+          <div class="tbar"><span>SETUP WIZARD</span><i>×</i></div>
+          <div class="cbody">
+            <h1>ATTA-BOY OS</h1>
+            <p class="lede">
+              This operating system awards an achievement for everything you do
+              — clicking, keying, moving the mouse, existing. Every award is a
+              small insult. Harvest trivial actions and complete the mandatory
+              tasks to keep the <b>CLAPPER</b> meter alive. Let it hit zero and
+              the OS rates you, permanently: <b>UNREMARKABLE</b>.
+            </p>
+            <div class="diffs">
+              <button class="diff" data-diff="chill" aria-pressed="false">
+                <b>INTERN</b><span>gentle pace, forgiving decay</span
+                ><em>no log yet</em>
+              </button>
+              <button class="diff" data-diff="normal" aria-pressed="true">
+                <b>STAFF</b><span>the honest curve</span><em>no log yet</em>
+              </button>
+              <button class="diff" data-diff="brutal" aria-pressed="false">
+                <b>MANAGEMENT</b><span>no mercy, no breaks</span
+                ><em>no log yet</em>
+              </button>
+            </div>
+            <div class="keys">
+              <div>everything counts: click · keys · motion · waiting</div>
+              <div>
+                <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+              </div>
+            </div>
+            <button class="btn" id="btnStart">START — SPACE</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+        <div class="card">
+          <div class="tbar"><span>SYSTEM PAUSED</span><i>×</i></div>
+          <div class="cbody">
+            <p class="lede">The OS will pretend you were never here.</p>
+            <div class="row"><span>AP EARNED</span><b id="dScore">0</b></div>
+            <button class="btn" id="btnResume">RESUME — P</button>
+            <button class="btn ghost" id="btnPRestart">RESTART</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ov" id="dead" aria-label="Run report" aria-hidden="true">
+        <div class="card">
+          <div class="tbar"><span>RUN REPORT</span><i>×</i></div>
+          <div class="cbody">
+            <h2>RATED: UNREMARKABLE</h2>
+            <div class="row"><span>AP EARNED</span><b id="rScore">0</b></div>
+            <div class="row"><span>ACHIEVEMENTS</span><b id="rAch">0</b></div>
+            <div class="row">
+              <span>TASKS DONE / FAILED</span><b id="rDem">0 / 0</b>
+            </div>
+            <div class="row"><span>TROPHIES</span><b id="rTrophy">0</b></div>
+            <div class="row">
+              <span>TIME EMPLOYED</span><b id="rTime">0:00</b>
+            </div>
+            <p class="verdict" id="rVerdict"></p>
+            <div class="record" id="rRecord" hidden>
+              NEW BEST — THE OS REMEMBERS (RESENTFULLY)
+            </div>
+            <button class="btn" id="btnAgain">AGAIN (WHY) — R</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <noscript
+      ><div class="ns">
+        <b>JavaScript is required.</b> The OS cannot award you for anything
+        without it.
+      </div></noscript
+    >
+
+    <script src="attaboy.js"></script>
+  </body>
+</html>
