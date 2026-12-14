@@ -59,8 +59,8 @@ if (new RegExp('id:\\s*"' + id + '"').test(catalogSrc))
 
 /* ---------- key: first unused letter/digit ---------- */
 var usedKeys = {};
-var km = catalogSrc.match(/key:\s*"(.")"/g) || [];
-for (var k = 0; k < km.length; k++) usedKeys[km[k].match(/"(.")"/)[1]] = 1;
+var km = catalogSrc.match(/key:\s*"(.)"/g) || [];
+for (var k = 0; k < km.length; k++) usedKeys[km[k].match(/"(.)"/)[1]] = 1;
 var key = opts.key;
 if (!key) {
   var pool = "abcdefghijklmnopqrstuvwxyz0123456789";
