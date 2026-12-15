@@ -84,9 +84,12 @@ occupy a cell of the design space the existing cans do not cover.
    its own sound character (noise beds, filtered bursts, layered stingers)
    per the thematic-effects rule.
 6. **Persistence** via `localStorage`, keys prefixed per game
-   (`<prefix>.diff`, `<prefix>.best`, `<prefix>.muted`), wrapped in
-   try/catch like the hub's `store`/`load` in `hub-core.js`. Personal best
-   **per difficulty**, plus a mute preference.
+   (`<prefix>.best`, `<prefix>.muted`), wrapped in try/catch like the hub's
+   `store`/`load` in `hub-core.js`. Personal best + a mute preference.
+   **Difficulty levels are not a requirement** — one global best is fine;
+   add tiers (and a `<prefix>.diff` key) only when the user explicitly asks
+   for them. The scaffold ships a three-difficulty row: strip it from the
+   menu/JS when a game doesn't use tiers.
 7. **Standard hub-facing keys:** `P` pause · `R` restart · `M` mute (plus
    whatever game-specific keys you add, and document them — the README keeps
    a controls table).
@@ -284,7 +287,7 @@ catalogue entry; README updated") and push.
 - [ ] `games/<id>.html` / `.css` / `.js`, lowercase, no deps
 - [ ] Works from `file://` and offline; no ES modules
 - [ ] Procedural WebAudio only; `M` mutes; mute persisted
-- [ ] `P` / `R` / `M` work; personal best per difficulty persisted
+- [ ] `P` / `R` / `M` work; personal best + mute persisted (difficulty tiers only if asked)
 - [ ] Input is ergonomic (hold-to-sweep, short drags, touch-reachable)
 - [ ] Effects are thematic and varied; key events feel impactful
 - [ ] `hub/hub-preview-<id>.js` registered + `<script>` tag before `hub/hub-shelf.js`

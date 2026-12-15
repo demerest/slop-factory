@@ -17,8 +17,9 @@ checklist. This file is the short form.
   `"use strict";` at the top of every JS file.
 - Canvas 2D + `requestAnimationFrame` with delta time. Procedural WebAudio
   only — never reference or embed audio files.
-- `localStorage` bests per difficulty + mute, prefixed per game, in
-  try/catch. Hub keys: `P` pause · `R` restart · `M` mute.
+- `localStorage` best + mute, prefixed per game, in try/catch. Difficulty
+  tiers are NOT a requirement — add them only when asked. Hub keys:
+  `P` pause · `R` restart · `M` mute.
 - Touch-friendly and ergonomic: every action tap-reachable, continuous
   hold-to-sweep input (never OS key-repeat), short drags.
 - Effects match their theme and vary; key events get loud, punchy feedback.
