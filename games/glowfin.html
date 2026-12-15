@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#02100b" />
+    <title>GLOWFIN — swim the lit trench before your air runs out</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/zen-dots/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/700.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2302100b'/><path d='M5 17c7-8 15-10 22-9-4 5-4 13 0 18-7 1-15-1-22-9z' fill='%2346ffa1'/><circle cx='25' cy='7' r='2' fill='%23c9ffe4'/><circle cx='28' cy='13' r='1.2' fill='%23c9ffe4'/></svg>"
+    />
+    <link rel="stylesheet" href="glowfin.css" />
+  </head>
+  <body data-state="menu">
+    <header>
+      <div class="brand">
+        <b>GLOWFIN</b><s> trench light 013 · swim or sink </s>
+      </div>
+      <div class="gauges">
+        <div class="g"><u>Score</u><b id="scoreVal">0</b></div>
+        <div class="g"><u>Best</u><b id="bestVal">0</b></div>
+        <div class="g"><u>Drift m</u><b id="driftVal">0</b></div>
+        <div class="g tube-g">
+          <u>Breath</u>
+          <i class="tube" data-low="0"><s id="breathFill"></s></i>
+        </div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          ♪
+        </button>
+        <button id="btnPause" class="tool" aria-label="Pause">⏸</button>
+        <button id="btnRestart" class="tool" aria-label="Restart run">↺</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="game"></canvas>
+
+      <section class="ov" id="menu" aria-label="Main menu">
+        <div class="card">
+          <h1>GLOWFIN</h1>
+          <p class="lede">
+            A light in a trench with no bottom. Stroke and glide on momentum,
+            ride the living currents, and snag air pockets before your breath
+            runs out — the jellyfish do not share theirs.
+          </p>
+          <div class="diffs">
+            <button class="diff" data-diff="chill" aria-pressed="false">
+              <b>SHALLOW</b><span>lazy currents</span><em>no log yet</em>
+            </button>
+            <button class="diff" data-diff="normal" aria-pressed="true">
+              <b>DEEP</b><span>the honest curve</span><em>no log yet</em>
+            </button>
+            <button class="diff" data-diff="brutal" aria-pressed="false">
+              <b>ABYSSAL</b><span>no mercy</span><em>no log yet</em>
+            </button>
+          </div>
+          <div class="keys">
+            <div>
+              hold / drag — swim · tap / <kbd>SPACE</kbd> — fin-kick ·
+              <kbd>WASD</kbd> / arrows
+            </div>
+            <div>
+              <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+            </div>
+          </div>
+          <button class="btn" id="btnStart">DIVE IN <kbd>SPACE</kbd></button>
+        </div>
+      </section>
+
+      <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+        <div class="card">
+          <h2>HOLDING BREATH</h2>
+          <div class="row"><span>SCORE</span><b id="dScore">0</b></div>
+          <button class="btn" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART</button>
+        </div>
+      </section>
+
+      <section class="ov" id="dead" aria-label="Run report" aria-hidden="true">
+        <div class="card">
+          <h2>OUT OF AIR</h2>
+          <div class="row"><span>SCORE</span><b id="rScore">0</b></div>
+          <div class="row"><span>DRIFT</span><b id="rDrift">0 m</b></div>
+          <div class="record" id="rRecord" hidden>NEW RECORD</div>
+          <button class="btn" id="btnAgain">AGAIN <kbd>R</kbd></button>
+        </div>
+      </section>
+    </main>
+
+    <noscript
+      ><div class="ns"><b>JavaScript is required.</b></div></noscript
+    >
+
+    <script src="glowfin.js"></script>
+  </body>
+</html>
