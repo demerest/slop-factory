@@ -128,6 +128,16 @@ GAMES.push({
   line: "Momentum swimming through a bioluminescent trench — stroke against the drag, ride the currents, snag air before your lungs give out; the jellyfish do not share.",
 });
 
+GAMES.push({
+  id: "slipstream",
+  title: "SLIPSTREAM",
+  href: "games/slipstream.html",
+  preview: "slipstream",
+  key: "d",
+  acc: "#ff5f8f",
+  line: "A midnight rain circuit that re-paves itself every run. Hold to drive on momentum, handbrake the hairpins, and beat four rivals who drive the exact same physics.",
+});
+
 var FAQ = [
   {
     q: "Is this actually AI-generated?",
@@ -147,11 +157,11 @@ var FAQ = [
   },
   {
     q: "Are the tile previews videos?",
-    a: "No. Every label on the floor is a live canvas running a miniature of that game's own renderer — the same isometric maths, the same risograph paper, the same torch falloff and line-of-sight, the same spike geometry and accumulating blood, the same tray physics, the same seeded copper generator with a pick-and-place head solving it, the same bobber riding the same wave, the same chalk circle with a sigil tracing itself seal by seal, the same ice lake where a skater shoves rivals off the rim, the same forge hammering on the beat, the same strata cross-section where a carved channel floods and the vat gauge climbs, the same glow-field trench where a finned streak rides the currents, and the same smug OS desktop where toast dialogs pile up over the hill. They pause when scrolled out of view and all share one animation loop.",
+    a: "No. Every label on the floor is a live canvas running a miniature of that game's own renderer — the same isometric maths, the same risograph paper, the same torch falloff and line-of-sight, the same spike geometry and accumulating blood, the same tray physics, the same seeded copper generator with a pick-and-place head solving it, the same bobber riding the same wave, the same chalk circle with a sigil tracing itself seal by seal, the same ice lake where a skater shoves rivals off the rim, the same forge hammering on the beat, the same strata cross-section where a carved channel floods and the vat gauge climbs, the same glow-field trench where a finned streak rides the currents, the same midnight circuit where a pink streak drifts through the rain on its headlight beams, and the same smug OS desktop where toast dialogs pile up over the hill. They pause when scrolled out of view and all share one animation loop.",
   },
   {
     q: "How do I add a game to the shelf?",
-    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#101210"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"games/snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"z"</b>, acc: <b>"#a3b061"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Digits <code>0</code>–<code>9</code> are taken as hub shortcuts; any other unused key works too. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>coldfront</code>, <code>forgeheart</code>, <code>aqueduct</code>, <code>attaboy</code>, <code>glowfin</code>, <code>none</code>.',
+    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#101210"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"games/snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"z"</b>, acc: <b>"#a3b061"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Digits <code>0</code>–<code>9</code> are taken as hub shortcuts; any other unused key works too. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>coldfront</code>, <code>forgeheart</code>, <code>aqueduct</code>, <code>attaboy</code>, <code>glowfin</code>, <code>slipstream</code>, <code>none</code>.',
   },
   {
     q: "Are you tracking me?",
@@ -163,6 +173,6 @@ var FAQ = [
   },
   {
     q: "A game will not open. What now?",
-    a: "Links are plain relative paths, so each trio must sit in <code>games/</code> with the exact lowercase name — <code>games/skyward.html</code>, <code>games/inkfall.html</code>, <code>games/undercroft.html</code>, <code>games/via-dolorosa.html</code>, <code>games/chez-wobble.html</code>, <code>games/tracework.html</code>, <code>games/reel-slop.html</code>, <code>games/hexwright.html</code>, <code>games/coldfront.html</code>, <code>games/forgeheart.html</code>, <code>games/aqueduct.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run.",
+    a: "Links are plain relative paths, so each trio must sit in <code>games/</code> with the exact lowercase name — <code>games/skyward.html</code>, <code>games/inkfall.html</code>, <code>games/undercroft.html</code>, <code>games/via-dolorosa.html</code>, <code>games/chez-wobble.html</code>, <code>games/tracework.html</code>, <code>games/reel-slop.html</code>, <code>games/hexwright.html</code>, <code>games/coldfront.html</code>, <code>games/forgeheart.html</code>, <code>games/aqueduct.html</code>, <code>games/slipstream.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run.",
   },
 ];

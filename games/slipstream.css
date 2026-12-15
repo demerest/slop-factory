@@ -1,0 +1,295 @@
+/* SLOP FACTORY — SLIPSTREAM styles: midnight-rain dashboard.
+   Night blue-black, rain-silver ink, sodium amber gauges, signal-pink accent.
+   State-machine wiring lives in body[data-state]. */
+:root {
+  --acc: #ff5f8f;
+  --amber: #e8a53f;
+  --bg: #0a0d13;
+  --panel: #0d1219;
+  --ink: #dce6f2;
+  --dim: #6c7a90;
+  --line: rgba(150, 175, 205, 0.16);
+  --disp: "Bungee", "Arial Black", sans-serif;
+  --mono: "Space Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- dashboard header ---------- */
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: linear-gradient(#0e141d, #0a0e15);
+  border-bottom: 1px solid var(--line);
+}
+.brand b {
+  font-family: var(--disp);
+  color: var(--acc);
+  letter-spacing: 1px;
+  font-size: 15px;
+}
+.brand s {
+  display: block;
+  text-decoration: none;
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.gauges {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.g {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 9px;
+  text-align: right;
+  min-width: 52px;
+}
+.g.wide {
+  min-width: 78px;
+}
+.g u {
+  display: block;
+  color: var(--dim);
+  font-size: 9px;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.g b {
+  font-size: 15px;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+#lapVal,
+#posVal {
+  color: var(--ink);
+}
+.tools {
+  display: flex;
+  gap: 6px;
+}
+.tool {
+  width: 34px;
+  height: 34px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+.tool[data-on="false"] {
+  opacity: 0.4;
+}
+
+/* ---------- stage ---------- */
+#stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- handbrake button ---------- */
+#btnBrake {
+  display: none;
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px solid var(--acc);
+  background: radial-gradient(circle at 35% 30%, #232c3d, #10151f 70%);
+  color: var(--ink);
+  font-family: var(--mono);
+  cursor: pointer;
+  touch-action: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-shadow:
+    0 0 0 4px rgba(255, 95, 143, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  -webkit-user-select: none;
+}
+body[data-state="playing"] #btnBrake {
+  display: flex;
+}
+#btnBrake b {
+  font-family: var(--disp);
+  font-size: 26px;
+  color: var(--acc);
+  line-height: 1;
+}
+#btnBrake s {
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--dim);
+}
+#btnBrake:active {
+  transform: scale(0.94);
+  background: radial-gradient(circle at 35% 30%, #3a2230, #1a1018 70%);
+}
+
+/* ---------- overlays ---------- */
+.ov {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    repeating-linear-gradient(
+      100deg,
+      transparent 0 26px,
+      rgba(160, 190, 225, 0.035) 26px 27px
+    ),
+    rgba(6, 9, 14, 0.88);
+  overflow: auto;
+}
+body[data-state="menu"] #menu,
+body[data-state="paused"] #pause,
+body[data-state="dead"] #dead {
+  display: flex;
+}
+.card {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(#111826, #0c1119);
+  padding: 26px 22px 22px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #dce6f2 0 9px,
+    #141a26 9px 18px
+  );
+  opacity: 0.85;
+}
+.card h1,
+.card h2 {
+  font-family: var(--disp);
+  color: var(--acc);
+  margin: 6px 0 10px;
+  letter-spacing: 1px;
+}
+.card h2 {
+  font-size: 22px;
+}
+.lede {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 2px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+.row b {
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+.keys {
+  color: var(--dim);
+  font-size: 11px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+.keys b {
+  color: var(--ink);
+}
+kbd {
+  border: 1px solid rgba(150, 175, 205, 0.3);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+.btn {
+  background: var(--acc);
+  border: none;
+  border-radius: 8px;
+  color: #14060c;
+  font-family: var(--disp);
+  padding: 12px 24px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+  transform: skewX(-6deg);
+  box-shadow: 0 6px 18px rgba(255, 95, 143, 0.25);
+}
+.btn kbd {
+  border-color: rgba(20, 6, 12, 0.4);
+  color: #14060c;
+}
+.btn.ghost {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--mono);
+  box-shadow: none;
+  margin-left: 8px;
+}
+.record {
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 12px 0 2px;
+  animation: blink 0.9s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.ns {
+  padding: 20px;
+  text-align: center;
+}

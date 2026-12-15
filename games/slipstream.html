@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0d13" />
+    <title>SLIPSTREAM — midnight rain circuit racer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/bungee/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/700.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0d13'/><path d='M5 4l5 24M14 2l5 24M23 6l5 22' stroke='%232c3a52' stroke-width='2'/><rect x='9' y='12' width='14' height='8' rx='4' fill='%23ff5f8f'/><rect x='12' y='14' width='4' height='4' rx='1' fill='%230a0d13'/></svg>"
+    />
+    <link rel="stylesheet" href="slipstream.css" />
+  </head>
+  <body data-state="menu">
+    <header>
+      <div class="brand"><b>SLIPSTREAM</b><s>midnight rain circuit</s></div>
+      <div class="gauges">
+        <div class="g"><u>LAP</u><b id="lapVal">–</b></div>
+        <div class="g"><u>POS</u><b id="posVal">–</b></div>
+        <div class="g wide"><u>TIME</u><b id="timeVal">0:00.0</b></div>
+        <div class="g wide"><u>BEST</u><b id="bestVal">–</b></div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          ♪
+        </button>
+        <button id="btnPause" class="tool" aria-label="Pause">⏸</button>
+        <button id="btnRestart" class="tool" aria-label="Restart race">
+          ↺
+        </button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="game"></canvas>
+
+      <button
+        id="btnBrake"
+        aria-label="Handbrake — instant stop"
+        title="Handbrake: instant stop (SPACE)"
+      >
+        <b>A</b><s>BRAKE</s>
+      </button>
+
+      <section class="ov" id="menu" aria-label="Main menu">
+        <div class="card">
+          <h1>SLIPSTREAM</h1>
+          <p class="lede">
+            A wet circuit re-paves itself every run. Three laps, four rivals
+            driving the exact same physics you do. Hold anywhere to drive toward
+            it, release to coast, and slap the handbrake to kill your momentum
+            into the hairpins.
+          </p>
+          <div class="keys">
+            <div>
+              <b>HOLD</b> drive to pointer · <b>DRAG</b> steer · release = coast
+            </div>
+            <div>
+              <b>A</b> button / <kbd>SPACE</kbd> = handbrake — instant stop
+            </div>
+            <div>
+              <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+            </div>
+          </div>
+          <button class="btn" id="btnStart">START <kbd>SPACE</kbd></button>
+        </div>
+      </section>
+
+      <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+        <div class="card">
+          <h2>PAUSED</h2>
+          <div class="row"><span>LAP</span><b id="dLap">–</b></div>
+          <div class="row"><span>TIME</span><b id="dTime">0:00.0</b></div>
+          <button class="btn" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART</button>
+        </div>
+      </section>
+
+      <section class="ov" id="dead" aria-label="Race report" aria-hidden="true">
+        <div class="card">
+          <h2 id="rHead">RACE OVER</h2>
+          <div class="row"><span>TIME</span><b id="rTime">0:00.0</b></div>
+          <div class="row"><span>BEST</span><b id="rBest">–</b></div>
+          <div class="record" id="rRecord" hidden>NEW RECORD</div>
+          <button class="btn" id="btnAgain">AGAIN <kbd>R</kbd></button>
+        </div>
+      </section>
+    </main>
+
+    <noscript
+      ><div class="ns"><b>JavaScript is required.</b></div></noscript
+    >
+
+    <script src="slipstream.js"></script>
+  </body>
+</html>
