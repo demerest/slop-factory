@@ -9,7 +9,7 @@ scripts beside it as `<name>.css` / `<name>.js`. The hub keeps its scripts in
 `hub/`: `index.html` loads them as an ordered stack of small `hub-*.js` files —
 core, catalogue, preview engine, one preview per can, shelf and UI.
 
-**[Live shelf →](https://demerest.github.io/single-page-slop/)** _(update after enabling Pages)_
+**[Live shelf →](https://demerest.github.io/slop-factory/)** _(update after enabling Pages)_
 
 ---
 
